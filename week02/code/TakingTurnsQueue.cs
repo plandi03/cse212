@@ -40,8 +40,14 @@ public class TakingTurnsQueue
         else
         {
             Person person = _people.Dequeue();
-            if (person.Turns > 1)
+            if (person.Turns <= 0)
             {
+                // Infinite turns: leave turns unchanged and re-enqueue
+                _people.Enqueue(person);
+            }
+            else if (person.Turns > 1)
+            {
+                // Decrement finite turns and re-enqueue if still positive
                 person.Turns -= 1;
                 _people.Enqueue(person);
             }
